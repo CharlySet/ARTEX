@@ -27,3 +27,10 @@ bench/seed_v2.sh
 wordlists/.cache
 wordlists/upstream
 wordlists/seclists
+# Exclude local credentials and nested environment files from build input.
+**/.env
+**/.env.*
+!**/.env.example
+**/secret.key
+**/jwt.key
+**/.ssh
