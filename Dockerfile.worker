@@ -39,6 +39,7 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldfl
 FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
 RUN set -eux; \
     apt-get update; \
+    apt-get upgrade -y --with-new-pkgs --no-remove; \
     apt-get install -y --no-install-recommends \
       bash ca-certificates curl dnsutils git iputils-ping jq netcat-openbsd \
       nmap openssh-client perl python3 procps tmux; \
